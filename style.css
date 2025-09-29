@@ -1,0 +1,430 @@
+/* Definisikan variabel warna neon */
+:root {
+    --bg-color: #121212; /* Dark Mode */
+    --text-color: #f0f0f0;
+    --neon-color: #00ffff; /* Warna Cyan Neon */
+    --neon-glow: 0 0 5px var(--neon-color), 0 0 10px var(--neon-color);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding-bottom: 50px; /* Ruang untuk footer */
+    /* Animasi background halus (opsional) */
+    transition: background-color 0.5s ease;
+}
+
+/* Header & Typography */
+header {
+    text-align: center;
+    padding: 60px 20px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 3.5em;
+    font-weight: 700;
+    /* Efek Neon */
+    color: var(--neon-color);
+    text-shadow: var(--neon-glow);
+    animation: pulse 2s infinite alternate; /* Animasi berkedip */
+}
+
+.tagline {
+    font-size: 1.2em;
+    margin-top: 5px;
+    color: #a0a0a0;
+}
+
+.neon-text {
+    color: var(--neon-color);
+    text-shadow: var(--neon-glow);
+}
+
+/* Glassmorphism Card (Bagian Utama) */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.card {
+    margin-bottom: 40px;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px); /* Efek Kaca */
+    background-color: rgba(255, 255, 255, 0.05); /* Sedikit transparansi */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    /* Transisi agar smooth saat hover */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Efek naik saat di-hover */
+    box-shadow: 0 10px 40px rgba(0, 255, 255, 0.2); /* Neon shadow saat hover */
+}
+
+/* Tombol Neon */
+.neon-button {
+    background: none;
+    border: 2px solid var(--neon-color);
+    color: var(--neon-color);
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    text-shadow: 0 0 4px var(--neon-color);
+    box-shadow: 0 0 8px var(--neon-color);
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.neon-button:hover {
+    background-color: var(--neon-color);
+    color: var(--bg-color);
+    text-shadow: none;
+    box-shadow: 0 0 15px var(--neon-color);
+}
+
+/* Musik Favorit Styling */
+.music-list {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto; /* Memungkinkan swipe di mobile */
+    padding: 10px 0;
+}
+
+.track-card {
+    min-width: 150px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.track-card:hover {
+    transform: scale(1.05); /* Zoom kecil saat hover */
+}
+
+.track-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.track-info {
+    margin-top: 10px;
+}
+
+.track-info h4 {
+    color: var(--neon-color);
+}
+
+/* Sosial Media Styling */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.social-icon {
+    font-size: 2.5em;
+    color: var(--neon-color);
+    transition: transform 0.3s ease;
+    text-shadow: var(--neon-glow);
+}
+
+.social-icon:hover {
+    transform: scale(1.2) translateY(-3px); /* Efek pantulan */
+}
+
+/* Kontrol Musik */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    border-radius: 50%;
+    padding: 12px;
+    font-size: 1.2em;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 40px;
+}
+
+/* KEYFRAMES untuk Animasi */
+@keyframes pulse {
+    0% { opacity: 1; }
+    100% { opacity: 0.8; }
+}
+
+/* Responsiveness Sederhana */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.5em;
+    }
+    .music-list {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .track-card {
+        min-width: 45%;
+    }
+}
+/* --- Styling Proyek Iseng --- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.project-item {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    padding-bottom: 15px;
+    text-align: center;
+}
+
+.project-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 5px 20px rgba(0, 255, 255, 0.3);
+}
+
+.project-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.project-item h4 {
+    color: var(--neon-color);
+    margin: 5px 10px;
+}
+
+.project-item p {
+    font-size: 0.9em;
+    color: #a0a0a0;
+    padding: 0 10px;
+}
+
+/* --- Styling Quiz --- */
+#quiz-container {
+    margin-top: 20px;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.quiz-options button {
+    background-color: rgba(0, 255, 255, 0.1);
+    border: 1px solid var(--neon-color);
+    color: var(--text-color);
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.quiz-options button:hover {
+    background-color: rgba(0, 255, 255, 0.3);
+    transform: translateX(5px); /* Efek pergeseran ringan */
+}
+
+#result-area {
+    text-align: center;
+    padding: 20px;
+    border: 2px dashed var(--neon-color);
+    border-radius: 10px;
+}
+
+#result-area h4 {
+    margin-bottom: 10px;
+}
+
+#result-text {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+/* --- Floating WhatsApp Button --- */
+
+.whatsapp-button {
+    position: fixed; /* Membuat tombol melayang */
+    bottom: 30px; /* Jarak dari bawah */
+    right: 30px; /* Jarak dari kanan */
+    z-index: 1000; /* Memastikan tombol berada di atas elemen lain */
+    padding: 12px 18px;
+    font-size: 1.1em;
+    border-radius: 50px; /* Membuat bentuk pil */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    /* Styling Neon (Menggunakan warna neon yang sudah ditentukan) */
+    background-color: rgba(0, 255, 255, 0.1); 
+    color: var(--neon-color);
+    border: 2px solid var(--neon-color);
+    box-shadow: 0 0 8px var(--neon-color);
+    transition: all 0.3s ease;
+}
+
+.whatsapp-button:hover {
+    /* Efek hover lebih intens */
+    background-color: var(--neon-color);
+    color: var(--bg-color); 
+    text-shadow: none;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--neon-color);
+}
+
+.whatsapp-button i {
+    font-size: 1.3em;
+}
+
+/* Responsiveness untuk Tombol WA di Mobile */
+@media (max-width: 600px) {
+    .whatsapp-button {
+        bottom: 20px;
+        right: 20px;
+        font-size: 1em;
+        padding: 10px 15px;
+    }
+}
+/* --- Styling Mood Tracker --- */
+.mood-buttons-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.mood-button {
+    flex-grow: 1;
+    font-size: 1em;
+}
+
+.mood-stats-display {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.05);
+    text-align: center;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.mood-stats-display p {
+    margin: 5px 0;
+    font-weight: 700;
+    color: var(--neon-color);
+}
+
+.small-text {
+    font-size: 0.8em;
+    color: #a0a0a0;
+    text-align: center;
+    margin-top: 10px;
+}
+/* --- Styling Cursor Trail/Dot --- */
+.cursor-dot {
+    position: fixed;
+    width: 8px; /* Ukuran Dot */
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--neon-color); /* Mengikuti warna neon utama */
+    pointer-events: none; /* Penting: agar kursor bisa klik elemen di bawahnya */
+    transform: translate(-50%, -50%); /* Menarik dot ke tengah kursor */
+    z-index: 9999; /* Pastikan dot selalu di atas semua elemen */
+    opacity: 0.9;
+    
+    /* Efek Neon Glow */
+    box-shadow: 0 0 5px var(--neon-color), 0 0 10px var(--neon-color);
+    transition: width 0.1s ease, height 0.1s ease; /* Transisi agar ada sedikit efek 'nafas' */
+}
+
+/* Jika kamu ingin dot sedikit membesar saat berada di atas link/tombol */
+a:hover ~ .cursor-dot, 
+button:hover ~ .cursor-dot, 
+.neon-button:hover ~ .cursor-dot {
+    width: 12px;
+    height: 12px;
+}
+/* --- Styling Khusus Game Tebak Lagu --- */
+.neon-input {
+    padding: 10px;
+    border: 1px solid var(--neon-color);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-size: 1em;
+    border-radius: 5px;
+    box-shadow: 0 0 5px var(--neon-color) inset;
+    width: 65%;
+    margin-right: 10px;
+}
+
+.guess-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 1. Feedback Colors dan Animasi */
+.feedback-correct {
+    color: #00ff00; /* Electric Green */
+    text-shadow: 0 0 8px #00ff00;
+    animation: pulse-correct 0.4s ease;
+}
+
+.feedback-wrong {
+    color: #ff0000; /* Neon Red */
+    text-shadow: 0 0 8px #ff0000;
+    animation: shake 0.4s ease;
+}
+
+/* Keyframes untuk Animasi Skor */
+@keyframes pulse-correct {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+/* 2. Style Khusus Nomor Soal */
+#question-number {
+    color: var(--neon-color);
+    text-shadow: 0 0 5px var(--neon-color);
+    margin-bottom: 10px;
+}
